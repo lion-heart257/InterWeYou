@@ -1,0 +1,303 @@
+.report-page {
+    min-height: 100vh;
+    background: #0b0b0d;
+    color: #f5f5f5;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADER */
+
+.report-header {
+    height: 72px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #222228;
+}
+
+.report-logo {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.report-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #777780;
+}
+
+
+/* MAIN */
+
+.report-container {
+    width: 90%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 70px 0;
+}
+
+
+/* INTRO */
+
+.report-intro {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.report-check {
+    width: 52px;
+    height: 52px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #8b5cf6;
+
+    font-size: 22px;
+}
+
+.report-eyebrow {
+    margin: 0 0 14px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: #8b5cf6;
+}
+
+.report-intro h1 {
+    margin: 0;
+
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.report-intro h1 span {
+    color: #8b5cf6;
+}
+
+.report-description {
+    max-width: 580px;
+
+    margin: 20px auto 0;
+
+    color: #85858e;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* COMMON CARD */
+
+.score-card,
+.feedback-card,
+.verdict-card {
+    margin-bottom: 20px;
+
+    background: #111116;
+
+    border: 1px solid #25252d;
+    border-radius: 16px;
+}
+
+
+/* SCORE CARD */
+
+.score-card {
+    padding: 30px;
+
+    text-align: center;
+}
+
+.card-eyebrow {
+    margin: 0 0 12px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+
+    color: #777780;
+}
+
+.score {
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1;
+    color: #8b5cf6;
+}
+
+.score span {
+    margin-left: 5px;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    color: #777780;
+}
+
+.score-summary {
+    max-width: 600px;
+
+    margin: 18px auto 0;
+
+    color: #aaaab2;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* FEEDBACK CARDS */
+
+.feedback-card {
+    padding: 28px;
+}
+
+.feedback-header {
+    margin-bottom: 20px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #25252d;
+}
+
+.feedback-header h2 {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+/* LIST ITEMS */
+
+.feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.feedback-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.feedback-icon {
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #1d172b;
+    color: #a78bfa;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.feedback-item p {
+    margin: 2px 0 0;
+
+    color: #c4c4ca;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* NORMAL TEXT SECTIONS */
+
+.feedback-text {
+    margin: 0;
+
+    color: #c4c4ca;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* FINAL VERDICT */
+
+.verdict-card {
+    padding: 30px;
+
+    border-color: #3a2a59;
+}
+
+.verdict-text {
+    margin: 0;
+
+    color: #d0c8dc;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* BUTTON */
+
+.new-interview-button {
+    display: block;
+
+    margin: 28px auto 0;
+
+    padding: 13px 21px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #8b5cf6;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.new-interview-button:hover {
+    background: #7c4fe0;
+}
+
+.new-interview-button span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+
+/* FOOTER */
+
+.report-footer {
+    margin-top: auto;
+
+    padding: 24px 7%;
+
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #222228;
+
+    color: #5f5f68;
+    font-size: 12px;
+}

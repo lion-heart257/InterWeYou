@@ -1,0 +1,205 @@
+.interview-page {
+    min-height: 100vh;
+    background: #0b0b0d;
+    color: #f5f5f5;
+}
+
+
+/* HEADER */
+
+.interview-header {
+    height: 72px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #222228;
+}
+
+.interview-logo {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.interview-subtitle {
+    margin-top: 4px;
+    color: #65656e;
+    font-size: 12px;
+}
+
+.question-count {
+    color: #8b8b95;
+    font-size: 14px;
+}
+
+
+/* MAIN */
+
+.interview-container {
+    width: 90%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+
+/* QUESTION */
+
+.interviewer-label {
+    margin-bottom: 14px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: #8b5cf6;
+}
+
+.question-card {
+    display: flex;
+    gap: 18px;
+
+    padding: 28px;
+
+    background: #111116;
+    border: 1px solid #25252d;
+    border-radius: 14px;
+}
+
+.ai-icon {
+    min-width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #8b5cf6;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.question-card h2 {
+    margin: 4px 0 0;
+
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+
+/* RESPONSE */
+
+.response-section {
+    margin-top: 45px;
+}
+
+.response-section label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: #8b8b95;
+}
+
+.response-section textarea {
+    width: 100%;
+    min-height: 190px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 1px solid #2b2b34;
+    border-radius: 12px;
+
+    background: #111116;
+    color: #f5f5f5;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+
+    outline: none;
+}
+
+.response-section textarea::placeholder {
+    color: #55555e;
+}
+
+.response-section textarea:focus {
+    border-color: #8b5cf6;
+}
+
+
+/* BUTTON */
+
+.submit-button {
+    margin-top: 18px;
+
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #8b5cf6;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #7c4fe0;
+}
+
+.submit-button span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+
+/* COMPLETION */
+
+.completion-message {
+    text-align: center;
+    padding-top: 120px;
+}
+
+.completion-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #8b5cf6;
+
+    font-size: 24px;
+}
+
+.completion-message h1 {
+    font-size: 32px;
+}
+
+.completion-message p {
+    color: #777780;
+}
