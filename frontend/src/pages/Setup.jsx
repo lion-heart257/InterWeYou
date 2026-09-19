@@ -10,6 +10,7 @@ function Setup() {
     const [begin, setBegin] = useState(false);
     const [history, setHistory] = useState([]);
     const [showHistory, setShowHistory] = useState(false);
+    const [token, setToken] = useState(localStorage.getItem("token"));
     const startInterview = async () => {
     try{
         setBegin(true);
@@ -45,7 +46,14 @@ catch (error) {
 useEffect(() => {
         const fetchHistory = async() => {
             try {
-                const response = await fetch("http://localhost:8080/api/interview/reports");
+                const token = localStorage.getItem("token");
+                if (!token) {
+                    return; }
+                const response = await fetch("http://localhost:8080/api/interview/reports",{
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
                 const data = await response.json();
                 if(!response.ok){
                     throw new Error(data.message)
@@ -58,16 +66,53 @@ useEffect(() => {
         };
         fetchHistory();
     }, []);
+    const logout = () => {
+        localStorage.removeItem("token");
+        setToken(null);
+        setShowHistory(false);
+    };
     return (    
     <div className="setup-page">
         <nav className="navbar">
-             <button
-                className="menu-button"
-                onClick={() => setShowHistory(!showHistory)}
-            >☰
-            </button>
-            <div className="logo">InterWeYou</div>
-            <div className="nav-tagline">Practice the role. Own the interview.</div>
+            <div className="logo">
+                InterWeYou
+            </div>
+
+            <div className="nav-tagline">
+                Practice the role. Own the interview.
+            </div>
+
+            <div className="auth-buttons">
+
+                {token ? (
+                    <>
+                        <button onClick={() => setShowHistory(!showHistory)}>
+                            History
+                        </button>
+
+                        <button onClick={logout}>
+                            Logout
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <button
+                            onClick={() => navigate("/login")}
+                            title="Sign in to save interview reports and track your progress over time"
+                        >
+                            Login
+                        </button>
+
+                        <button
+                            onClick={() => navigate("/register")}
+                            title="Create an account to save interview reports and access history"
+                        >
+                            Sign Up
+                        </button>
+                    </>
+                )}
+            </div>
+
         </nav>
         {
     showHistory && (
@@ -80,7 +125,9 @@ useEffect(() => {
                     key={item._id}
                     className="history-item"
                     onClick={() =>
-                        navigate(`/report/${item._id}`)
+                        navigate('/report', {
+                            state: {
+                            reportId: item._id }})
                     }
                 >
                     <h3>{item.jobTitle}</h3>

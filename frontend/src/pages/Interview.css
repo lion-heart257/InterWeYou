@@ -171,6 +171,28 @@
     font-size: 17px;
 }
 
+.exit-button {
+    margin-top: 18px;
+    margin-left: 10px;
+
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #8b5cf6;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.exit-button:hover {
+    background: #7c4fe0;
+}
+
 
 /* COMPLETION */
 

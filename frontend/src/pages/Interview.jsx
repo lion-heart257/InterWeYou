@@ -19,6 +19,7 @@ function Interview() {
     const [quesno, setQuesno] = useState(1);
     const [complete, setComplete] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [ending, setEnding] = useState(false);
     const answerInterview = async () => {
         if (!answer.trim()) {
         alert("Please enter an answer.");
@@ -58,6 +59,7 @@ setLoading(false);
 }
 };
 const endInterview = async () => {
+    setEnding(true);
     const response = await fetch(
         'http://localhost:8080/api/interview/end',
         {
@@ -69,7 +71,28 @@ const endInterview = async () => {
     );
     const data = await response.json() ;
     console.log("END RESPONSE:", data);
-    navigate(`/report/${data.reportId}`, {
+    console.log("REPORT BEFORE SAVE:", data.report);
+    const token = localStorage.getItem("token");
+    if (token) {
+        try {
+            await fetch(
+                "http://localhost:8080/api/interview/save-report",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data.report)
+                }
+            );
+        }
+        catch (error) {
+            console.log("Report could not be saved:", error);
+        }
+    }
+    console.log("END RESPONSE:", data);
+    navigate(`/report`, {
         state: {
             report: data.report
         }
@@ -121,6 +144,16 @@ const endInterview = async () => {
                             disabled={loading}
                         >
                             {loading ? "Loading..." : "Submit Answer"} 
+                        </button>
+                        <button
+                            className="exit-button"
+                            onClick={() => {
+                                if(window.confirm("Are you sure you want to end the interview?")) {
+                                    endInterview()}
+                                }}
+                            disabled={ending}
+                        >
+                            {ending ? "Preparing Report..." : "End Interview" }
                         </button>
                     </div>
                 </>

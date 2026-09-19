@@ -1,45 +1,89 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './Report.css';
 
 function Report() {
 
-    const { id } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [report, setReport] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchReport = async() => {
-            try {
-                const response = await fetch(`http://localhost:8080/api/interview/report/${id}`);
-                const data = await response.json() ;
-                if(!response.ok) {
-                    throw new Error(data.message);
+
+        console.log("REPORT PAGE STATE:", location.state);
+
+        // CASE 1: Fresh report
+        if (location.state?.report) {
+            console.log("FRESH REPORT RECEIVED:", location.state.report);
+
+            setReport(location.state.report);
+            setLoading(false);
+
+            return;
+        }
+
+        // CASE 2: Old report from history
+        if (location.state?.reportId) {
+            console.log("FETCHING OLD REPORT:", location.state.reportId);
+
+            const fetchReport = async () => {
+                try {
+
+                    const token = localStorage.getItem("token");
+
+                    const response = await fetch(
+                        `http://localhost:8080/api/interview/report/${location.state.reportId}`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    console.log("OLD REPORT RESPONSE:", data);
+
+                    if (!response.ok) {
+                        throw new Error(data.message);
+                    }
+
+                    setReport(data);
+
+                } catch (error) {
+                    console.log("REPORT FETCH ERROR:", error);
+                } finally {
+                    setLoading(false);
                 }
-                setReport(data)
-            }
-            catch(error){
-                console.log(error);
-            }
-            finally{
-                setLoading(false);
-            }
-        };
-        fetchReport();
-    }, [id]);
-    if(loading){
-        return <h2> Loading report... </h2>
+            };
+
+            fetchReport();
+            return;
+        }
+
+        // Nothing was passed to this page
+        console.log("NO REPORT DATA");
+
+        setLoading(false);
+
+    }, [location.state]);
+
+    if (loading) {
+        return <h2>Loading report...</h2>;
     }
-    if(!report){
+
+    if (!report) {
         return (
-            <div className='interview-page'>
-                <h2> No report found </h2>
-                <button onClick={() => navigate('/')}> Start New Interview </button>
-                </div>            
-        )
-    }
+            <div className="interview-page">
+                <h2>No report found</h2>
+                <button onClick={() => navigate('/')}>
+                    Start New Interview
+                </button>
+            </div>
+        );
+    }    
     return (
         <div className="report-page">
             <header className="report-header">

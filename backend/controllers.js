@@ -3,6 +3,9 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
 const Report = require("./Reportformat");
+const User = require("./Userformat");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 let interview = {
     jobTitle: "",
@@ -82,17 +85,32 @@ const answerInterview = async (req, res) => {
         The candidate has answered the latest question.
         Your task is to ask the next appropriate interview question.
 
+        Interview Guidelines:                
+        - The interview contains a maximum of 7 questions.
+        - The interview should assess multiple dimensions of the candidate, including
+        their role understanding, technical knowledge, practical skills, projects,
+        problem-solving ability, and ability to reason about unfamiliar situations.
+        - Do not follow a rigid question-by-question template.
+        - Choose the next topic based on what has already been covered and what would
+        provide useful additional assessment.
+        - Avoid focusing on the same project, skill, or topic for multiple questions
+        unless the candidate's answer creates a meaningful reason for a follow-up.
+        - Use the candidate's previous answers to determine whether a follow-up question
+        is useful, but do not let one answer force the entire interview onto the same topic.
+        - Prefer a new interview dimension when the current topic has already been
+        sufficiently explored.
+        - Early questions can be broader, while later questions can become more
+        specific or challenging depending on the candidate's performance.
+        - The final questions should help fill important gaps in what has been assessed.
+        - Questions should remain relevant to the candidate's job title, skills,
+        experience, and projects.
         Rules:
         - Ask exactly ONE question.
-        - Base the next question on the candidate's previous answers.
-        - Do not repeat questions already asked or similar to what asked.
-        - Each question should target a different interview dimension.
-        - If you want to ask questions related to the same skill or project, make sure it is a follow-up to the previous answer by the candidate rather than repeating the same question.
-        - If a previous answer naturally requires a follow-up, only ask it if the follow-up explores a genuinely new aspect.
-        - Keep the question relevant to the job title, skills and projects.
-        - Gradually adjust the difficulty based on the candidate's performance.
+        - Do not repeat questions already asked or substantially similar questions.
+        - Do not ask project-related questions for every question.
         - Do not provide the answer.
         - Do not evaluate or comment on the candidate.
+        - Gradually adjust difficulty based on the candidate's performance.
         - Return only the next interview question.
         `;
         const response = await ai.models.generateContent({
@@ -187,17 +205,7 @@ const endInterview = async (req, res) => {
         console.log('GEMINI RAW RESPONSE');
         console.log(response.text);
         const report = JSON.parse(response.text);
-        const savedReport = await Report.create({
-             jobTitle: interview.jobTitle,
-            score: report.score,
-            summary: report.summary,
-            strengths: report.strengths,
-            improvements: report.improvements,
-            technicalPerformance: report.technicalPerformance,
-            communication: report.communication,
-            projectDiscussion: report.projectDiscussion,
-            verdict: report.verdict
-        });
+        report.jobTitle = interview.jobTitle;
 
         interview = {
         jobTitle: "",
@@ -205,12 +213,10 @@ const endInterview = async (req, res) => {
         projects: "",
         history: []
         };
-        console.log("SAVED REPORT ID",savedReport._id);
         
         res.json({
             message: "Interview report",
-            report: report,
-            reportId: savedReport._id.toString()
+            report: report
         });       
 
     }
@@ -222,9 +228,41 @@ const endInterview = async (req, res) => {
     }
 };
 
+const savedReport = async(req, res) => {
+        try {
+            const report = req.body;
+
+            const savedReport = await Report.create({
+                userId: req.user.userId,
+                jobTitle: report.jobTitle,
+                score: report.score,
+                summary: report.summary,
+                strengths: report.strengths,
+                improvements: report.improvements,
+                technicalPerformance: report.technicalPerformance,
+                communication: report.communication,
+                projectDiscussion: report.projectDiscussion,
+                verdict: report.verdict
+            });
+            res.status(201).json({
+                message: "Report saved successfully",
+                reportId: savedReport._id.toString()
+            });
+
+        } catch (error) {
+            console.log(error);
+            res.status(500).json({
+                message: "Failed to save report"
+            });
+        }
+};
+
 const getReportbyid = async (req, res) => {
     try {
-        const report = await Report.findById(req.params.id) ;
+        const report = await Report.findOne({
+            _id: req.params.id,
+            userId: req.user.userId
+    });
         if(!report) {
             return res.status(404).json({
                 message: "Report not found"
@@ -242,7 +280,7 @@ const getReportbyid = async (req, res) => {
 
 const getReports = async (req, res) => {
     try {
-        const reports = await Report.find().select("jobTitle createdAt").sort({ createdAt: -1});
+        const reports = await Report.find({ userId: req.user.userId }).select("jobTitle createdAt").sort({ createdAt: -1});
         res.json(reports);
     }
     catch(error) {
@@ -253,11 +291,92 @@ const getReports = async (req, res) => {
     }
 };
 
+const Registeruser = async(req, res) => {
+    try {
+        const { name, email, password } = req.body ;
+        console.log(User);
+        const existing = await User.findOne({ email });
+        if(existing) {
+            return res.status(400).json({
+                message: "User already exists"
+            });
+        }
+        const hashed = await bcrypt.hash(password, 10);
+        const user = await User.create({
+            name: name,
+            email: email,
+            password: hashed
+        });
+        res.status(201).json ({
+            message: "User registered successfully",
+            user : {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+    }
+    catch(error){
+        res.status(500).json({
+            message: "Registration failed",
+            error: error.message
+        });
+    }
+}
+
+const Loginuser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(400).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        const isCorrect = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!isCorrect) {
+            return res.status(400).json({
+                message: "Invalid email / password"
+            });
+        }
+        const token = jwt.sign(
+            { userId: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1h" }
+        );
+
+        res.status(200).json({
+            message: "Login successful",
+            token: token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Login failed",
+            error: error.message
+        });
+    }
+};
 
 module.exports = {
     startInterview,
     answerInterview,
     endInterview,
+    savedReport,
     getReportbyid,
-    getReports
+    getReports,
+    Registeruser,
+    Loginuser
 };
