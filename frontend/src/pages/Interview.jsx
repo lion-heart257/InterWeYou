@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './Interview.css';
-import API_URL from "./api";
+import API_URL from "../api";
 
 function Interview() {
     const location = useLocation();

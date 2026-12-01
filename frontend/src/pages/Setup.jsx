@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../App.css';
-import API_URL from "./api";
+import API_URL from "../api";
 
 function Setup() {
     const [jobTitle, setjobTitle] = useState('');

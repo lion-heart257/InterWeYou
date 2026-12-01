@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './Report.css';
-import API_URL from "./api";
+import API_URL from "../api";
 
 function Report() {
 

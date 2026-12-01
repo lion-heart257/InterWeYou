@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './RegLog.css';
-import API_URL from "./api";
+import API_URL from "../api";
 
 function Login() {
 
