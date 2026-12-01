@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './RegLog.css';
+import API_URL from "./api";
 
 function Register() {
 
@@ -14,7 +15,7 @@ function Register() {
         e.preventDefault();
         try {
             const response = await fetch(
-                'http://localhost:8080/api/interview/register',
+                `${API_URL}/api/interview/register`,
                 {
                     method: 'POST',
                     headers: {

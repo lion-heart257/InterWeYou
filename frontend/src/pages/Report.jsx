@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './Report.css';
+import API_URL from "./api";
 
 function Report() {
 
@@ -34,7 +35,7 @@ function Report() {
                     const token = localStorage.getItem("token");
 
                     const response = await fetch(
-                        `http://localhost:8080/api/interview/report/${location.state.reportId}`,
+                        `${API_URL}/api/interview/report/${location.state.reportId}`,
                         {
                             headers: {
                                 Authorization: `Bearer ${token}`

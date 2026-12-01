@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../App.css';
+import API_URL from "./api";
 
 function Setup() {
     const [jobTitle, setjobTitle] = useState('');
@@ -15,7 +16,7 @@ function Setup() {
     try{
         setBegin(true);
     const response = await fetch(
-      'http://localhost:8080/api/interview/start',
+      `${API_URL}/api/interview/start`,
       {
         method: 'POST',
         headers: {
@@ -49,7 +50,7 @@ useEffect(() => {
                 const token = localStorage.getItem("token");
                 if (!token) {
                     return; }
-                const response = await fetch("http://localhost:8080/api/interview/reports",{
+                const response = await fetch(`${API_URL}/api/interview/reports`,{
                     headers: {
                         Authorization: `Bearer ${token}`
                     }

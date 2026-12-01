@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import API_URL from "./api";
 
 function App() {
   const [jobTitle, setjobTitle] = useState('');
@@ -12,7 +13,7 @@ function App() {
   const [report, setReport] = useState('');
   const startInterview = async () => {
     const response = await fetch(
-      'http://localhost:8080/api/interview/start',
+      `${API_URL}/api/interview/start`,
       {
         method: 'POST',
         headers: {
@@ -31,7 +32,7 @@ function App() {
 
   const answerInterview = async () => {
     const response = await fetch(
-        'http://localhost:8080/api/interview/answer',
+        `${API_URL}/api/interview/answer`,
         {
             method: 'POST',
             headers: {
@@ -55,7 +56,7 @@ function App() {
 };
 const endInterview = async () => {
     const response = await fetch(
-        'http://localhost:8080/api/interview/end',
+        `${API_URL}/api/interview/end`,
         {
             method: 'POST',
             headers: {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './Interview.css';
+import API_URL from "./api";
 
 function Interview() {
     const location = useLocation();
@@ -28,7 +29,7 @@ function Interview() {
     setLoading(true);
     try {
     const response = await fetch(
-        'http://localhost:8080/api/interview/answer',
+        `${API_URL}/api/interview/answer`,
         {
             method: 'POST',
             headers: {
@@ -61,7 +62,7 @@ setLoading(false);
 const endInterview = async () => {
     setEnding(true);
     const response = await fetch(
-        'http://localhost:8080/api/interview/end',
+        `${API_URL}/api/interview/end`,
         {
             method: 'POST',
             headers: {
@@ -76,7 +77,7 @@ const endInterview = async () => {
     if (token) {
         try {
             await fetch(
-                "http://localhost:8080/api/interview/save-report",
+                `${API_URL}/api/interview/save-report`,
                 {
                     method: "POST",
                     headers: {
