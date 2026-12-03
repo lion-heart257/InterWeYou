@@ -1,4 +1,4 @@
-# InterWeYou — AI-Powered Mock Interview Platform
+# InterWeYou : AI-Powered Mock Interview Platform
 
 **Practice the role. Own the interview.**
 
